@@ -1,0 +1,96 @@
+/* ============================================================
+   auth.css — styles partagés des pages d'authentification
+   (LoginPage et InscriptionPage)
+   ============================================================ */
+
+/* ---------- Page ---------- */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espace-md);
+  background: linear-gradient(135deg, #F7FAFB 0%, #EDF3F5 50%, #E2EBEE 100%);
+  padding: var(--espace-md);
+}
+
+.auth-page h1 {
+  color: #0F2D3A;
+}
+
+/* ---------- Carte ---------- */
+
+.auth-card {
+  background-color: #FFFFFF;
+  border: 1px solid #DCE6E9;
+  border-radius: 16px;
+  padding: var(--espace-xl);
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 8px 30px rgba(31, 78, 99, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-md);
+}
+
+.auth-card h1 {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #0F2D3A;
+  margin-bottom: var(--espace-xs);
+}
+
+.auth-logo {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--espace-xs);
+}
+
+/* ---------- Formulaire ---------- */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-md);
+}
+
+.auth-champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+}
+
+.auth-champ label {
+ 
+}
+
+.auth-champ input {
+  padding: var(--espace-sm) var(--espace-md);
+   
+}
+
+/* ---------- Messages ---------- */
+
+.auth-erreur {
+  background-color: #FBEAE6;
+  border: 1px solid #B3402A;
+  color: #B3402A;
+  border-radius: var(--rayon);
+  padding: var(--espace-sm) var(--espace-md);
+  font-size: 0.9rem;
+}
+
+/* ---------- Liens ---------- */
+
+.auth-lien {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #6B6B6B;
+  margin: 0;
+}
+
+.auth-lien a {
+  font-weight: 500;
+}

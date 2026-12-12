@@ -1,0 +1,343 @@
+/* ============================================================
+   PaiementsPage.css — historique paiements, reçus et modale
+   ============================================================ */
+
+.paiements {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.paiements__barre-haut {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding-right: 200px;
+}
+
+.paiements__en-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.paiements__titre {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #13323F;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.paiements__en-tete-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.paiements__filtre-select {
+  width: auto;
+  background-color: #EDF2F4;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #13323F;
+  cursor: pointer;
+}
+
+.paiements__filtre-select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(24, 65, 82, 0.18);
+}
+
+.paiements__btn-ajout {
+  background-color: #184152;
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.paiements__btn-ajout:hover {
+  background-color: #123341;
+}
+
+.paiements__message {
+  margin-top: 48px;
+  padding: var(--espace-xl);
+  color: #526670;
+  text-align: center;
+}
+
+.paiements__message--erreur {
+  color: #B9382C;
+}
+
+.paiements__vide {
+  background-color: #ECF2F4;
+  border-radius: 16px;
+  padding: 36px;
+  text-align: center;
+  color: #526670;
+  font-size: 0.95rem;
+}
+
+/* ---------- Barre de recherche ---------- */
+
+.paiements-recherche {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #EDF2F4;
+  border-radius: 999px;
+  padding: 10px 18px;
+  width: 100%;
+  max-width: 390px;
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.paiements-recherche:focus-within {
+  background-color: #E6EEF1;
+  box-shadow: 0 0 0 2px rgba(24, 65, 82, 0.18);
+}
+
+.paiements-recherche__icone {
+  width: 17px;
+  height: 17px;
+  color: #6B7E87;
+  flex-shrink: 0;
+}
+
+.paiements-recherche__champ {
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  font-size: 0.875rem;
+  color: #13323F;
+  line-height: 1.4;
+}
+
+.paiements-recherche__champ::placeholder {
+  color: #6B7E87;
+}
+
+.paiements-recherche__champ:focus {
+  outline: none;
+  border-color: transparent;
+}
+
+/* ---------- Tableau ---------- */
+
+.paiements__tableau-conteneur {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.paiements__tableau {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.paiements__tableau th {
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #526670;
+  padding: 12px 16px;
+  border-bottom: 1px solid #E5ECEF;
+  white-space: nowrap;
+}
+
+.paiements__tableau td {
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  color: #13323F;
+  border-bottom: 1px solid #EFF4F6;
+  vertical-align: middle;
+}
+
+.paiements__tableau tbody tr {
+  transition: background-color 0.12s ease;
+}
+
+.paiements__tableau tbody tr:hover {
+  background-color: #F4F8F9;
+}
+
+.paiements__locataire {
+  font-weight: 600;
+}
+
+.paiements__moyen {
+  display: inline-block;
+  background-color: #E3EEF2;
+  color: #184152;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.paiements__montant {
+  font-weight: 700;
+  color: #2E7D4F !important;
+  white-space: nowrap;
+}
+
+.paiements__col-actions {
+  text-align: right !important;
+}
+
+.paiements__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.paiements__action {
+  background-color: #EDF2F4;
+  color: #184152;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.paiements__action:hover:not(:disabled) {
+  background-color: #DCE7EB;
+}
+
+/* ---------- Pagination ---------- */
+
+.paiements__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.paiements__pagination-info {
+  font-size: 0.85rem;
+  color: #526670;
+}
+
+/* ---------- Modale ---------- */
+
+.paiements-modale__fond {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 45, 58, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.paiements-modale {
+  width: 100%;
+  max-width: 480px;
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  padding: 24px 28px;
+  box-shadow: 0 20px 50px rgba(15, 45, 58, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.paiements-modale__en-tete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.paiements-modale__en-tete h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #13323F;
+}
+
+.paiements-modale__fermer {
+  background: #EDF2F4;
+  color: #526670;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.paiements-modale__fermer:hover {
+  background: #DCE7EB;
+  color: #13323F;
+}
+
+.paiements-modale__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ---------- Formulaire ---------- */
+
+.paiements-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.paiements-form__grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.paiements-form__champ {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.paiements-form__champ label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #13323F;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .paiements__barre-haut {
+    padding-right: 0;
+  }
+
+  .paiements-recherche {
+    max-width: 100%;
+  }
+
+  .paiements-form__grille {
+    grid-template-columns: 1fr;
+  }
+}

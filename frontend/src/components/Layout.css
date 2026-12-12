@@ -1,0 +1,213 @@
+/* ============================================================
+   Layout.css — cadre bleu pétrole & panneau principal blanc arrondi
+   ============================================================ */
+
+.layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #184152;
+}
+
+/* ---------- Sidebar ---------- */
+
+.layout__sidebar {
+  width: 232px;
+  background-color: #184152;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 16px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  flex-shrink: 0;
+}
+
+.layout__marque {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 2px 10px 28px;
+  text-decoration: none;
+}
+
+.layout__nom {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+
+.layout__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.layout__lien {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.layout__lien:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+.layout__lien--actif {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.layout__lien-icone {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.layout__lien-icone svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Contenu ---------- */
+
+.layout__contenu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 14px 14px 0;
+  background-color: #184152;
+}
+
+.layout__main {
+  flex: 1;
+  position: relative;
+  background-color: #FFFFFF;
+  border-radius: 28px;
+  padding: 26px 40px 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Barre supérieure : profil en haut à droite ---------- */
+
+.layout__topbar {
+  position: absolute;
+  top: 26px;
+  right: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  z-index: 10;
+}
+
+.layout__profil {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.layout__profil-nom {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #13323F;
+}
+
+.layout__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #184152;
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.layout__logout {
+  background: none;
+  border: none;
+  padding: 6px;
+  border-radius: 8px;
+  color: #526670;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.layout__logout svg {
+  width: 18px;
+  height: 18px;
+}
+
+.layout__logout:hover {
+  background-color: #FDEAEA;
+  color: #B9382C;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .layout__sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    padding: 12px 16px;
+    gap: 16px;
+    overflow-x: auto;
+  }
+
+  .layout__marque {
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .layout__nav {
+    flex-direction: row;
+    flex: 1;
+  }
+
+  .layout__lien {
+    white-space: nowrap;
+  }
+
+  .layout__contenu {
+    padding: 0 10px 10px;
+  }
+
+  .layout__main {
+    border-radius: 20px;
+    padding: 20px;
+  }
+
+  .layout__topbar {
+    position: static;
+    height: auto;
+    margin-bottom: 14px;
+  }
+}

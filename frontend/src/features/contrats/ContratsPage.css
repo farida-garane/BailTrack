@@ -1,0 +1,406 @@
+/* ============================================================
+   ContratsPage.css — liste, filtres et modales contrats
+   ============================================================ */
+
+.contrats {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contrats__barre-haut {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding-right: 200px;
+}
+
+.contrats__en-tete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.contrats__titre {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #13323F;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.contrats__en-tete-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.contrats__filtres {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #EDF2F4;
+  padding: 4px;
+  border-radius: 999px;
+}
+
+.contrats__filtre {
+  background-color: transparent;
+  color: #526670;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.contrats__filtre:hover {
+  background-color: rgba(24, 65, 82, 0.08);
+  color: #13323F;
+}
+
+.contrats__filtre--actif {
+  background-color: #FFFFFF;
+  color: #13323F;
+  box-shadow: 0 1px 3px rgba(19, 50, 63, 0.1);
+}
+
+.contrats__filtre--actif:hover {
+  background-color: #FFFFFF;
+}
+
+.contrats__btn-ajout {
+  background-color: #184152;
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.contrats__btn-ajout:hover {
+  background-color: #123341;
+}
+
+.contrats__message {
+  margin-top: 48px;
+  padding: var(--espace-xl);
+  color: #526670;
+  text-align: center;
+}
+
+.contrats__message--erreur {
+  color: #B9382C;
+}
+
+.contrats__vide {
+  background-color: #ECF2F4;
+  border-radius: 16px;
+  padding: 36px;
+  text-align: center;
+  color: #526670;
+  font-size: 0.95rem;
+}
+
+/* ---------- Barre de recherche ---------- */
+
+.contrats-recherche {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #EDF2F4;
+  border-radius: 999px;
+  padding: 10px 18px;
+  width: 100%;
+  max-width: 390px;
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.contrats-recherche:focus-within {
+  background-color: #E6EEF1;
+  box-shadow: 0 0 0 2px rgba(24, 65, 82, 0.18);
+}
+
+.contrats-recherche__icone {
+  width: 17px;
+  height: 17px;
+  color: #6B7E87;
+  flex-shrink: 0;
+}
+
+.contrats-recherche__champ {
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  font-size: 0.875rem;
+  color: #13323F;
+  line-height: 1.4;
+}
+
+.contrats-recherche__champ::placeholder {
+  color: #6B7E87;
+}
+
+.contrats-recherche__champ:focus {
+  outline: none;
+  border-color: transparent;
+}
+
+/* ---------- Tableau ---------- */
+
+.contrats__tableau-conteneur {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.contrats__tableau {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.contrats__tableau th {
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #526670;
+  padding: 12px 14px;
+  border-bottom: 1px solid #E5ECEF;
+  white-space: nowrap;
+}
+
+.contrats__tableau td {
+  padding: 14px;
+  font-size: 0.9rem;
+  color: #13323F;
+  border-bottom: 1px solid #EFF4F6;
+  vertical-align: middle;
+}
+
+.contrats__tableau tbody tr {
+  transition: background-color 0.12s ease;
+}
+
+.contrats__tableau tbody tr:hover {
+  background-color: #F4F8F9;
+}
+
+.contrats__locataire {
+  font-weight: 600;
+}
+
+.contrats__loyer {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.contrats__statut {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.contrats__statut--actif {
+  background-color: #E3F2E8;
+  color: #2E7D4F;
+}
+
+.contrats__statut--termine {
+  background-color: #EDF2F4;
+  color: #526670;
+}
+
+.contrats__col-actions {
+  text-align: right !important;
+}
+
+.contrats__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.contrats__action {
+  background-color: #EDF2F4;
+  color: #184152;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.contrats__action:hover {
+  background-color: #DCE7EB;
+}
+
+.contrats__action--terminer {
+  background-color: #FDF3E1;
+  color: #996515;
+}
+
+.contrats__action--terminer:hover {
+  background-color: #F8E5C2;
+}
+
+.contrats__action--danger {
+  background-color: #FCEAEA;
+  color: #B9382C;
+}
+
+.contrats__action--danger:hover {
+  background-color: #F7D7D7;
+}
+
+/* ---------- Pagination ---------- */
+
+.contrats__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.contrats__pagination-info {
+  font-size: 0.85rem;
+  color: #526670;
+}
+
+/* ---------- Modales ---------- */
+
+.contrats-modale__fond {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 45, 58, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.contrats-modale {
+  width: 100%;
+  max-width: 480px;
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  padding: 24px 28px;
+  box-shadow: 0 20px 50px rgba(15, 45, 58, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.contrats-modale__en-tete {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.contrats-modale__en-tete h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #13323F;
+}
+
+.contrats-modale__fermer {
+  background: #EDF2F4;
+  color: #526670;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.contrats-modale__fermer:hover {
+  background: #DCE7EB;
+  color: #13323F;
+}
+
+.contrats-modale__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* ---------- Formulaire ---------- */
+
+.contrats-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contrats-form__grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.contrats-form__champ {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contrats-form__champ label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #13323F;
+}
+
+.contrats-form__resume {
+  background-color: #EDF2F4;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: #13323F;
+}
+
+.contrats-confirm__texte {
+  font-size: 0.92rem;
+  color: #13323F;
+  line-height: 1.5;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .contrats__barre-haut {
+    padding-right: 0;
+  }
+
+  .contrats-recherche {
+    max-width: 100%;
+  }
+
+  .contrats-form__grille {
+    grid-template-columns: 1fr;
+  }
+
+  .contrats__actions {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}

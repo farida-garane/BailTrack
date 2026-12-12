@@ -1,0 +1,222 @@
+/* ============================================================
+   BailTrack — Styles globaux
+   Palette : tons terre / terracotta
+   ============================================================ */
+
+:root {
+  /* Couleurs primaires */
+  --couleur-primaire: #1F4E63;        /* Bleu pétrole — boutons, liens, actif */
+  --couleur-primaire-survol: #163A4B; /* Bleu pétrole foncé — hover/actif */
+  --couleur-secondaire: #0F2D3A;      /* Bleu très foncé — sidebar, en-têtes, titres */
+  --couleur-accent: #B9A692;          /* Beige taupe — badges, icônes, détails */
+
+  /* Fonds et surfaces */
+  --couleur-fond: #F2F1EE;            /* Blanc cassé — arrière-plan */
+  --couleur-surface: #FFFFFF;         /* Blanc — cartes, tableaux, formulaires */
+  --couleur-surface-legere: #ECEAE6;  /* Gris très clair — lignes alternées */
+
+  /* Texte */
+  --couleur-texte: #222222;           /* Gris très foncé — texte principal */
+  --couleur-texte-secondaire: #6B6B6B;/* Gris moyen — légendes, infos secondaires */
+
+  /* Bordures */
+  --couleur-bordure: #DDDAD4;         /* Gris beige — séparateurs, contours champs */
+
+  /* États */
+  --couleur-succes: #4A7C59;
+  --couleur-danger: #B3402A;
+  --couleur-alerte: #C98A2D;
+
+  /* Typographie */
+  --font-principale: "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Espacements */
+  --espace-xs: 0.25rem;
+  --espace-sm: 0.5rem;
+  --espace-md: 1rem;
+  --espace-lg: 1.5rem;
+  --espace-xl: 2rem;
+
+  /* Rayons et ombres */
+  --rayon: 8px;
+  --ombre: 0 1px 3px rgba(62, 42, 30, 0.08);
+}
+
+/* ---------- Reset et base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-principale);
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  line-height: 1.5;
+}
+
+/* ---------- Typographie ---------- */
+
+h1, h2, h3, h4 {
+  color: var(--couleur-secondaire);
+  font-weight: 600;
+}
+
+a {
+  color: var(--couleur-primaire);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--couleur-primaire-survol);
+}
+
+/* ---------- Formulaires ---------- */
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: var(--espace-sm) var(--espace-md);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: var(--rayon);
+  background-color: var(--couleur-surface);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--couleur-accent);
+  outline-offset: 1px;
+  border-color: var(--couleur-primaire);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: var(--rayon);
+  padding: var(--espace-sm) var(--espace-lg);
+  background-color: var(--couleur-primaire);
+  color: #FFFFFF;
+  font-weight: 500;
+  transition: background-color 0.15s ease;
+}
+
+button:hover {
+  background-color: var(--couleur-primaire-survol);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button.btn-secondaire {
+  background-color: transparent;
+  color: var(--couleur-primaire);
+  border: 1px solid var(--couleur-primaire);
+}
+
+button.btn-secondaire:hover {
+  background-color: var(--couleur-surface-legere);
+  color: var(--couleur-primaire-survol);
+}
+
+button.btn-danger {
+  background-color: var(--couleur-danger);
+}
+
+button.btn-danger:hover {
+  background-color: #8f3220;
+}
+
+/* ---------- Boutons génériques ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  padding: var(--espace-sm) var(--espace-lg);
+  border-radius: var(--rayon);
+  border: none;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn--primaire {
+  background-color: var(--couleur-primaire);
+  color: #FFFFFF;
+}
+
+.btn--primaire:hover {
+  background-color: var(--couleur-primaire-survol);
+}
+
+.btn--secondaire {
+  background-color: transparent;
+  color: var(--couleur-primaire);
+  border: 1px solid var(--couleur-primaire);
+}
+
+.btn--secondaire:hover {
+  background-color: var(--couleur-surface-legere);
+}
+
+.btn--danger {
+  background-color: var(--couleur-danger);
+  color: #FFFFFF;
+}
+
+.btn--danger:hover {
+  background-color: #8f3220;
+}
+
+.btn--petit {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Alertes ---------- */
+
+.alerte-erreur {
+  background-color: #fdeaea;
+  color: var(--couleur-danger);
+  border: 1px solid #f3c4c4;
+  border-radius: var(--rayon);
+  padding: var(--espace-sm) var(--espace-md);
+  font-size: 0.9rem;
+}
+
+/* ---------- Utilitaires ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,0 +1,12 @@
+/* ============================================================
+   LoginPage.css — styles propres à la page de connexion
+   (styles partagés : auth.css)
+   ============================================================ */
+
+.auth-page--login .auth-card {
+  max-width: 400px;
+}
+
+.auth-page--login .auth-form button[type="submit"] {
+  margin-top: var(--espace-xs);
+}

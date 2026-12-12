@@ -1,0 +1,26 @@
+/* ============================================================
+   InscriptionPage.css — styles propres à la page d'inscription
+   (styles partagés : auth.css)
+   ============================================================ */
+
+.auth-page--inscription .auth-card {
+  max-width: 440px;
+  border-radius: 10px;
+}
+
+/* Le formulaire est plus long : on le rend scrollable si besoin */
+.auth-page--inscription .auth-form {
+  max-height: 65vh;
+  overflow-y: auto;
+  padding-right: var(--espace-xs);
+ 
+}
+
+.auth-page--inscription .auth-form::-webkit-scrollbar {
+  width: 6px;
+}
+
+.auth-page--inscription .auth-form::-webkit-scrollbar-thumb {
+  background-color: #DDDAD4;
+  border-radius: 1px;
+}
